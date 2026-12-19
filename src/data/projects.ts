@@ -18,8 +18,8 @@ export const projects: Project[] = [
     url: "https://tabiwari.kotcore.dev/",
     host: "tabiwari.kotcore.dev",
     theme: "dark",
-    tagline: "旅行の立て替えを、かんたんに精算。",
-    description: "誰がいくら払ったかを記録して、最後に最小の送金回数でまとめて割り勘。",
+    tagline: "海外旅行の支払いを、円でひと目に。",
+    description: "現金の両替払いも、クレジットカードも。現地通貨のまま記録して、レートごとに日本円へ換算。割り勘の精算までまとめて。",
   },
   {
     id: "itinerary",

@@ -2,42 +2,48 @@
 
 export function TabiwariPreview() {
   const rows = [
-    ["宿泊 2泊", "¥64,000"],
-    ["夕食 1日目", "¥18,400"],
-    ["新幹線 往復", "¥32,060"],
-    ["タクシー", "¥6,200"],
+    ["宿泊 3泊", "現金 €320.00", "¥52,800"],
+    ["夕食", "カード €48.50", "¥8,109"],
+    ["市内交通", "現金 €94.60", "¥15,609"],
+    ["美術館", "カード €68.00", "¥11,220"],
   ];
   return (
     <div className="pv" data-preview>
       <div className="pv-l pv-back" data-layer="back">
-        <p>メンバーごとの負担</p>
-        {[78, 64, 52, 41].map((w, i) => (
-          <i key={i} style={{ width: `${w}%` }} />
-        ))}
+        <p>適用レート</p>
+        <dl>
+          <dt>現金で両替</dt>
+          <dd>€1 = ¥165.0</dd>
+          <dt>カード決済</dt>
+          <dd>€1 = ¥167.2</dd>
+        </dl>
       </div>
       <div className="pv-l pv-main" data-layer="main">
         <div className="pv-bar">
           <b>旅わり</b>
           <span>支出</span>
         </div>
-        <h4>京都旅行</h4>
-        <small>11.22 – 11.24 ／ 4人</small>
+        <h4>ウィーン旅行</h4>
+        <small>4人 ／ ユーロ → 日本円</small>
         <div className="pv-total">
-          <span>合計支出</span>
-          <strong>¥128,460</strong>
+          <span>合計（円換算）</span>
+          <strong>¥87,738</strong>
         </div>
         <ul>
-          {rows.map(([a, b]) => (
+          {rows.map(([a, sub, jpy]) => (
             <li key={a}>
-              <span>{a}</span>
-              <em>{b}</em>
+              <span>
+                {a}
+                <small>{sub}</small>
+              </span>
+              <em>{jpy}</em>
             </li>
           ))}
         </ul>
       </div>
       <div className="pv-l pv-chip" data-layer="chip">
         <small>1人あたり</small>
-        <strong>¥32,115</strong>
+        <strong>¥21,935</strong>
       </div>
     </div>
   );
