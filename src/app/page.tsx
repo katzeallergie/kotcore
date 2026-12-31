@@ -1,6 +1,6 @@
 import { Arrow } from "@/components/Arrow";
 import { Choreography } from "@/components/Choreography";
-import { ItineraryPreview, TabiwariPreview } from "@/components/Previews";
+import { ItineraryPreview, RpcPreview, TabiwariPreview } from "@/components/Previews";
 import { projects } from "@/data/projects";
 
 const LETTERS = ["k", "o", "t", "c", "o", "r", "e", "."];
@@ -62,7 +62,7 @@ export default function Home() {
               <i>
                 <b data-p-fill />
               </i>
-              <span data-p-b>02</span>
+              <span data-p-b>{String(projects.length).padStart(2, "0")}</span>
             </div>
           </div>
 
@@ -95,7 +95,7 @@ export default function Home() {
                 </div>
                 <div className="preview" data-preview-wrap>
                   <div className="pv-mask" data-mask>
-                    {p.id === "tabiwari" ? <TabiwariPreview /> : <ItineraryPreview />}
+                    {p.id === "tabiwari" ? <TabiwariPreview /> : p.id === "rpc" ? <RpcPreview /> : <ItineraryPreview />}
                   </div>
                 </div>
               </a>

@@ -41,11 +41,9 @@ export function Choreography() {
     const cat = q<HTMLElement>("[data-cat]");
     const letters = Array.from(logo.querySelectorAll<HTMLElement>(".lt"));
     const baseline = logo.querySelector<HTMLElement>(".bl")!;
-    const perchEls = [
-      q<HTMLElement>('[data-perch="tabiwari"]'),
-      q<HTMLElement>('[data-perch="itinerary"]'),
-      q<HTMLElement>('[data-perch="footer"]'),
-    ];
+    // 止まる場所: カード(文書順)の後にフッター。F はフッターの番号
+    const perchEls = Array.from(document.querySelectorAll<HTMLElement>("[data-perch]"));
+    const F = perchEls.length;
     const pA = q<HTMLElement>("[data-p-a]");
     const pB = q<HTMLElement>("[data-p-b]");
     const pFill = q<HTMLElement>("[data-p-fill]");
@@ -63,7 +61,7 @@ export function Choreography() {
       sx: 0, sy: 0, endX: 0, endY: 0, endS: 1,
       A: [] as Pt[], // 0: e の上 / 1,2: 各カード上端 / 3: フッター上端
       ground: 0, xJump: 0, catW: 84,
-      a: [0, 0, 0, 0], dep: [0, 0, 0],
+      a: [] as number[], dep: [] as number[],
     };
 
     function measure() {
@@ -115,12 +113,11 @@ export function Choreography() {
       // スクロール位置ごとの到着・出発
       const maxScroll = Math.max(0, root.scrollHeight - M.vh);
       const landY = M.vh * 0.56;
-      const a = [0, 0, 0, 0];
-      a[1] = Math.max(M.A[1].y - landY, M.vh * 0.35);
-      a[2] = Math.max(M.A[2].y - landY, a[1] + M.vh * 0.4);
-      a[3] = Math.max(Math.min(M.A[3].y - landY, maxScroll - 2), a[2] + M.vh * 0.25);
+      const a: number[] = new Array(F + 1).fill(0);
+      for (let k = 1; k < F; k++) a[k] = Math.max(M.A[k].y - landY, k === 1 ? M.vh * 0.35 : a[k - 1] + M.vh * 0.4);
+      a[F] = Math.max(Math.min(M.A[F].y - landY, maxScroll - 2), a[F - 1] + M.vh * 0.25);
       M.a = a;
-      M.dep = [0, 0, 0].map((_, i) => (i === 0 ? 0 : a[i] + Math.min(M.vh * 0.3, 0.45 * (a[i + 1] - a[i]))));
+      M.dep = a.slice(0, F).map((_, i) => (i === 0 ? 0 : a[i] + Math.min(M.vh * 0.3, 0.45 * (a[i + 1] - a[i]))));
 
       // 罫線(地面)
       const hb = hero.getBoundingClientRect().top + scrollY;
@@ -196,10 +193,10 @@ export function Choreography() {
       const { a, dep, A } = M;
 
       let i = 0;
-      while (i < 3 && s >= a[i + 1]) i++;
+      while (i < F && s >= a[i + 1]) i++;
       let t = 0;
       let to = i;
-      if (i < 3 && s > dep[i]) {
+      if (i < F && s > dep[i]) {
         t = clamp((s - dep[i]) / (a[i + 1] - dep[i]));
         to = i + 1;
       }
@@ -213,7 +210,7 @@ export function Choreography() {
           arrivedAt = now;
           walk.k = perchedK;
           walk.off = 0;
-          walk.active = perchedK === 1 || perchedK === 2;
+          walk.active = perchedK >= 1 && perchedK < F;
           walk.start = now + 350;
           walk.dx = (A[perchedK].x > M.vw * 0.55 ? -1 : 1) * Math.min(44, M.catW * 0.55);
         } else {
@@ -253,7 +250,7 @@ export function Choreography() {
           name = intro.name;
           frame = intro.frame;
           vis = intro.vis;
-        } else if (hop >= 0 && k !== 3 && now - hop < 650) {
+        } else if (hop >= 0 && k !== F && now - hop < 650) {
           const u = (now - hop) / 650;
           fy -= Math.sin(Math.PI * u) * M.catW * 0.7;
           name = "jump";
@@ -271,7 +268,7 @@ export function Choreography() {
             walk.active = false;
             fx = A[k].x + walk.off;
           }
-        } else if (k === 3) {
+        } else if (k === F) {
           if (now - arrivedAt < 450) {
             name = "jump";
             frame = 3;
@@ -310,7 +307,7 @@ export function Choreography() {
       const s = window.scrollY;
       lastActive = performance.now();
       updateLogo(s);
-      const span = Math.max(1, M.a[2] - M.a[1]);
+      const span = Math.max(1, M.a[F - 1] - M.a[1]);
       const pr = clamp((s - M.a[1] + M.vh * 0.1) / span);
       pFill.style.transform = `scaleX(${pr})`;
       pA.classList.toggle("on", pr < 0.5);
@@ -323,7 +320,7 @@ export function Choreography() {
       const now = performance.now();
       lastActive = now;
       if (reduce) return;
-      if (prevK === 3) poke = now;
+      if (prevK === F) poke = now;
       else hop = now;
     };
     const key = (e: KeyboardEvent) => {

@@ -90,3 +90,48 @@ export function ItineraryPreview() {
     </div>
   );
 }
+
+export function RpcPreview() {
+  const courts = [
+    ["コート1", "試合中", "さくら・ケン", "ミナ・ゴウ"],
+    ["コート2", "次の試合", "ユイ・タク", "ノア・リク"],
+  ];
+  return (
+    <div className="pv pv-rpc" data-preview>
+      <div className="pv-l pv-back" data-layer="back" aria-hidden>
+        <p>休憩中</p>
+        <dl>
+          <dt>2人</dt>
+          <dd>ハル・アオ</dd>
+        </dl>
+      </div>
+      <div className="pv-l pv-main" data-layer="main">
+        <div className="pv-bar">
+          <b>RPC</b>
+          <span>開催</span>
+        </div>
+        <h4>日曜の練習会</h4>
+        <small>8人 ／ 2面</small>
+        <ul className="pv-courts">
+          {courts.map(([c, st, a, b]) => (
+            <li key={c}>
+              <span>
+                {c}
+                <small>{st}</small>
+              </span>
+              <em>
+                {a}
+                <i>vs</i>
+                {b}
+              </em>
+            </li>
+          ))}
+        </ul>
+      </div>
+      <div className="pv-l pv-chip" data-layer="chip">
+        <small>今日の試合</small>
+        <strong>6試合</strong>
+      </div>
+    </div>
+  );
+}
