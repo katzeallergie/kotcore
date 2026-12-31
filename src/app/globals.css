@@ -75,6 +75,8 @@ ul { list-style: none; }
 .card-lime { background: var(--lime); color: var(--ink); }
 .card-head { padding: 28px 22px 0; position: relative; z-index: 2; }
 @media (min-width: 900px) { .card-head { padding: 36px 36px 0; } }
+.badge { display: inline-block; margin-bottom: 18px; padding: 4px 12px; border: 1px solid currentColor; border-radius: 99px; font-size: 13px; font-weight: 700; }
+.card-note { margin-top: 14px; max-width: 26em; padding-left: 12px; border-left: 2px solid currentColor; font-size: 13px; font-weight: 500; }
 .card h3 { font-weight: 800; letter-spacing: -.04em; line-height: .95; font-size: clamp(44px, 12.6vw, 76px); }
 .card h3 small { display: block; margin-top: 10px; font-size: 15px; font-weight: 500; letter-spacing: 0; opacity: .7; }
 .card-tag { margin-top: 18px; font-size: 17px; font-weight: 700; line-height: 1.5; max-width: 22em; }
@@ -112,7 +114,7 @@ ul { list-style: none; }
 .pv-back dd { margin: 2px 0 0; font-size: 20px; font-weight: 800; letter-spacing: -.02em; color: var(--lime); font-variant-numeric: tabular-nums; }
 .pv-it .pv-back { padding: 0; border: 0; background: none; overflow: hidden; border-radius: 18px; left: 2%; top: 14px; width: 62%; height: 250px; }
 .pv-it .pv-back svg { width: 100%; height: 100%; display: block; }
-.pv-chip { right: 6%; top: 8px; background: var(--lime); color: var(--ink); border-radius: 16px; padding: 10px 14px; box-shadow: 0 14px 30px rgba(0,0,0,.25); transform: rotate(4deg); z-index: 3; }
+.pv-chip { right: 5%; top: -12px; background: var(--lime); color: var(--ink); border-radius: 16px; padding: 10px 14px; box-shadow: 0 14px 30px rgba(0,0,0,.25); transform: rotate(4deg); z-index: 3; }
 .card-lime .pv-chip { background: var(--ink); color: var(--lime); }
 .pv-chip small { display: block; font-size: 10px; font-weight: 700; opacity: .75; }
 .pv-chip strong { font-size: 20px; font-weight: 800; letter-spacing: -.03em; }

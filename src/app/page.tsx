@@ -49,7 +49,7 @@ export default function Home() {
             curiosity<span className="dot">.</span>
           </h2>
           <p className="lead" data-fade>
-            好奇心から作る、個人開発のプロダクト。
+            自分が使うために作った、個人開発のプロダクト。
           </p>
           </div>
         </section>
@@ -78,12 +78,14 @@ export default function Home() {
                 data-perch={p.id}
               >
                 <div className="card-head">
+                  <p className="badge">{p.audience}</p>
                   <h3>
                     {p.title}
                     <small>{p.subtitle}</small>
                   </h3>
                   <p className="card-tag">{p.tagline}</p>
                   <p className="card-desc">{p.description}</p>
+                  <p className="card-note">{p.audienceNote}</p>
                   <span className="card-go">
                     <span className="go-ico">
                       <Arrow />
