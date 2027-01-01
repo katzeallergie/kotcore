@@ -10,7 +10,7 @@ const display = Inter_Tight({
 });
 
 const title = "kotcore. — Built out of curiosity.";
-const description = "自分が使うために作った、個人開発のプロダクトへの入口。旅わり / Itinerary Archive。";
+const description = "自分が使うために作った、個人開発のプロダクトへの入口。旅わり / Itinerary Archive / RPC。";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://kotcore.dev"),

@@ -92,17 +92,15 @@ export function ItineraryPreview() {
 }
 
 export function RpcPreview() {
-  const courts = [
-    ["コート1", "試合中", "さくら・ケン", "ミナ・ゴウ"],
-    ["コート2", "次の試合", "ユイ・タク", "ノア・リク"],
-  ];
   return (
     <div className="pv pv-rpc" data-preview>
       <div className="pv-l pv-back" data-layer="back" aria-hidden>
-        <p>休憩中</p>
+        <p>今日の勝率</p>
         <dl>
-          <dt>2人</dt>
-          <dd>ハル・アオ</dd>
+          <dt>1位</dt>
+          <dd>ハル 72%</dd>
+          <dt>2位</dt>
+          <dd>ミナ 64%</dd>
         </dl>
       </div>
       <div className="pv-l pv-main" data-layer="main">
@@ -111,26 +109,25 @@ export function RpcPreview() {
           <span>開催</span>
         </div>
         <h4>日曜の練習会</h4>
-        <small>8人 ／ 2面</small>
-        <ul className="pv-courts">
-          {courts.map(([c, st, a, b]) => (
-            <li key={c}>
-              <span>
-                {c}
-                <small>{st}</small>
-              </span>
-              <em>
-                {a}
-                <i>vs</i>
-                {b}
-              </em>
-            </li>
-          ))}
-        </ul>
+        <small>参加 4人 ／ 7点先取 ／ おまかせ</small>
+        <div className="pv-tabs" aria-hidden>
+          <span className="on">1面</span>
+          <span>2面</span>
+        </div>
+        <p className="pv-next">次の試合</p>
+        <div className="pv-pairs">
+          <b>さくら</b>
+          <b>ケン</b>
+          <i>vs</i>
+          <b className="r">ミナ</b>
+          <b className="r">ゴウ</b>
+        </div>
+        <div className="pv-start">1面で開始</div>
+        <div className="pv-ghost">終わった試合の結果を入れる</div>
       </div>
       <div className="pv-l pv-chip" data-layer="chip">
-        <small>今日の試合</small>
-        <strong>6試合</strong>
+        <small>撮った動画</small>
+        <strong>試合に紐付け</strong>
       </div>
     </div>
   );
